@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2024 Year End Summary · Jiacheng Feng</title>
+  <meta name="description" content="Overall Built a solid knowledge foundation, received initial opportunity to directly collaborate with ML teams and drive execution, though still operate as a follower...">
+  <link rel="icon" href="../../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../../static/style.css">
+  <link rel="alternate" type="application/atom+xml" title="Jiacheng Feng" href="../../../../feed.xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="mast wrap" aria-label="Main">
+    <a href="../../../../index.html">All posts</a>
+    <a href="../../../../about/index.html">About Me</a>
+  </nav>
+
+  <main id="main" class="wrap">
+
+<article class="reader">
+  <header>
+    <h1>2024 Year End Summary</h1>
+
+    <time datetime="2024-12-27">Dec 27, 2024</time>
+
+  </header>
+  <div class="prose"><h2 id="overall">Overall</h2>
+<ul>
+<li>Built a solid knowledge foundation, received initial opportunity to directly collaborate with ML teams and drive execution, though still operate as a follower instead of a leader for most of times</li>
+<li>Proficiency score: 20 -&gt; 80<ul>
+<li>Hands-on experience on most of the key components in the training system</li>
+<li>Still seeking opportunities to develop deeper expertise and establish unique strengths</li>
+</ul>
+</li>
+</ul>
+<h2 id="2024-review">2024 Review</h2>
+<ol>
+<li>Learnings<ol>
+<li><a href="https://docs.google.com/spreadsheets/d/1Dq38ttSeUBsJPhZjHBX981RAmmIYu8f5TlrDO5MpwYk/edit?pli=1&amp;gid=0#gid=0">51 paper reading</a></li>
+<li>Python<ol>
+<li><a href="https://github.com/fmars/pbag/tree/master/learn_python_2024">Systematic Study</a></li>
+<li><a href="https://github.com/fmars/pbag/tree/master/python2#thread">Threading model</a></li>
+<li><a href="https://github.com/fmars/tiny-asyncio">Tiny AsyncIO</a></li>
+<li><a href="https://github.com/fmars/pbag/tree/master/python2#asyncio">Asyncio in practice</a></li>
+<li><a href="https://github.com/fmars/pbag/tree/master/python2#memory-management">Memory management</a></li>
+<li>Libraries: http, debugger, threading, import, mokey patch, context var, itertools, etc</li>
+</ol>
+</li>
+<li>PyTorch<ol>
+<li><a href="https://github.com/fmars/pbag/blob/master/pytorch2/mem_management.md">Cuda mem management</a></li>
+<li><a href="https://github.com/fmars/pbag/tree/master/pytorch2#autograd--computation-graph">Computation graph</a></li>
+<li><a href="https://github.com/fmars/pbag/tree/master/pytorch2#activation-checkpointing">Activation checkpointing </a></li>
+<li><a href="https://github.com/fmars/pbag/tree/master/pytorch2#cuda-memory-usage">Cuda mem usage pattern</a></li>
+<li>Stream synchronization, pin memory and tensor lifetime</li>
+<li>Torch.save() behavior</li>
+<li>Profiling and annotation</li>
+</ol>
+</li>
+<li>Dev-X<ol>
+<li>Git and github workflows</li>
+<li>Vscode: isort, nested folding, autosave, etc</li>
+<li>Bash: sed, find, awk, xargs, grep</li>
+</ol>
+</li>
+<li>Training stack<ol>
+<li>Distributed training engine: pipeline, model, data parallelisms</li>
+<li>Overlap compute and comm, and fetch params</li>
+<li>FSDP and optimizer</li>
+<li>Microbatch group and distributed gradient accumulation</li>
+<li>Flash attention, relative extent attention, and Triton</li>
+<li>Quantization, mixed precision, flexpoint</li>
+<li>Tensor allocation and management</li>
+<li>Snapshot, checkpoint, shmsnap, recovery and rollback</li>
+<li>Metrics reporting</li>
+<li>Recompute and determinism check</li>
+<li>Comm libraries under the hook</li>
+<li>Loss fn and global weight</li>
+<li>Roofline model evaluation</li>
+</ol>
+</li>
+<li>Inference stack<ol>
+<li>Major components, API, tokenizer, batcher, kv-cache</li>
+<li>Swap training and inference models</li>
+<li>Engine clients</li>
+<li>Related systems: Azure bus, Redis, http</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>Tasks<ol>
+<li>H1<ol>
+<li>Distributed version of gradient accumulation</li>
+<li>Berry on Orion training infra</li>
+<li>Ki Attention</li>
+<li>Post training debugging</li>
+<li>Autograder service</li>
+</ol>
+</li>
+<li>H2<ol>
+<li>Super step</li>
+<li>MidOberry support</li>
+<li>ChiveV2 audio encoder</li>
+<li>Debug hanging</li>
+<li>Multimodal</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+<h2 id="2025-preview">2025 Preview</h2>
+<ul>
+<li>Build up expertise in Perf optimization, grow knowledges in kernel, comm, ML codesign</li>
+<li>Observe others more, especially those who excel, to learn from them.</li>
+<li>Increase involvement in big run workstreams. Build more connection with ML folks.</li>
+<li>Seek opportunities to own a raw problem, innovate cutting-edge techniques</li>
+</ul></div>
+
+  <nav class="sides" aria-label="Adjacent posts">
+<a href="../../../2025/03/25/random-thoughts.html"><small>Newer</small>Random thoughts and mixed feelings</a>
+<a class="older" href="../../09/15/paper-reading.html"><small>Older</small>Paper Reading</a>
+  </nav>
+
+</article>
+
+  </main>
+  <footer class="wrap closing">
+    <p>Memory proves the existence of the past.</p>
+    <a href="../../../../feed.xml" aria-label="Subscribe to the Atom feed"><svg height="15" width="15" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="16" r="1.8" fill="currentColor"/><path d="M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Feed</a>
+  </footer>
+</body>
+</html>

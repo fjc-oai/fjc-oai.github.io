@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Jiacheng Feng</title>
+  <id>https://fjc-oai.github.io/</id>
+  <updated>2026-07-01T00:00:00Z</updated>
+  <author><name>Jiacheng Feng</name></author>
+  <link href="feed.xml" rel="self"/>
+  <link href="./"/>
+
+  <entry>
+    <title>2026 H1 Summary</title>
+    <id>https://fjc-oai.github.io/thoughts/2026/07/01/mid-year-summary.html</id>
+    <link href="thoughts/2026/07/01/mid-year-summary.html"/>
+    <updated>2026-07-01T00:00:00Z</updated>
+    <category term="Retros"/>
+    <summary>Overall 2026 marks a major shift in my center of interest, from how code works to how the world works, and how to influence it. Formed an initial vision of a new skill tree for the next era of growth, shifting from technique to influence. Stepping into a leadership role, from executing plans to shaping plans, from...</summary>
+  </entry>
+
+  <entry>
+    <title>2025 Year End Summary</title>
+    <id>https://fjc-oai.github.io/thoughts/2025/12/29/year-end-summary.html</id>
+    <link href="thoughts/2025/12/29/year-end-summary.html"/>
+    <updated>2025-12-29T00:00:00Z</updated>
+    <category term="Retros"/>
+    <summary>Overall 2024 ramped up on the foundation -&gt; 2025 built cutting-edge technologies Tackled problems that few engineers could handle. Played a key role in next-generation model training. Proficiency score: 80 -&gt; 92 Built advanced model parallelism for the next-gen big run. Became one of a small handful of engineers...</summary>
+  </entry>
+
+  <entry>
+    <title>Random thoughts and mixed feelings</title>
+    <id>https://fjc-oai.github.io/thoughts/2025/03/25/random-thoughts.html</id>
+    <link href="thoughts/2025/03/25/random-thoughts.html"/>
+    <updated>2025-03-25T00:00:00Z</updated>
+    <category term="Thoughts"/>
+    <summary>Super Engineer People often talk about “10x engineer”, but i feel like that’s kind of a misleading analogy. Some problems just can’t be solved by throwing more engineers at them Creative thinking doesn’t parallelize Often times the communication overhead can easily outweigh the benefits of extra brainpower Scaling...</summary>
+  </entry>
+
+  <entry>
+    <title>2024 Year End Summary</title>
+    <id>https://fjc-oai.github.io/thoughts/2024/12/27/year-end-summary.html</id>
+    <link href="thoughts/2024/12/27/year-end-summary.html"/>
+    <updated>2024-12-27T00:00:00Z</updated>
+    <category term="Retros"/>
+    <summary>Overall Built a solid knowledge foundation, received initial opportunity to directly collaborate with ML teams and drive execution, though still operate as a follower instead of a leader for most of times Proficiency score: 20 -&gt; 80 Hands-on experience on most of the key components in the training system Still...</summary>
+  </entry>
+
+  <entry>
+    <title>Paper Reading</title>
+    <id>https://fjc-oai.github.io/thoughts/2024/09/15/paper-reading.html</id>
+    <link href="thoughts/2024/09/15/paper-reading.html"/>
+    <updated>2024-09-15T00:00:00Z</updated>
+    <category term="Thoughts"/>
+    <summary>Open the reading list in Google Sheets</summary>
+  </entry>
+
+  <entry>
+    <title>One-year-mark at Openai</title>
+    <id>https://fjc-oai.github.io/thoughts/2024/09/15/at-1yrs-at-openai.html</id>
+    <link href="thoughts/2024/09/15/at-1yrs-at-openai.html"/>
+    <updated>2024-09-15T00:00:00Z</updated>
+    <category term="Retros"/>
+    <summary>Learnings Looking back a year ago, I was still a n00b learning Transformer basics on Coursara. I&#39;d rate my expertise as a 10. Over the past year I developed a comprehensive understanding of E2E training stack, and feel confidently to claim expertise in a few key areas. I rate myself 75 now. 2023.10, LoRA perf:...</summary>
+  </entry>
+
+  <entry>
+    <title>Choose a Project</title>
+    <id>https://fjc-oai.github.io/thoughts/2023/10/08/choose-project.html</id>
+    <link href="thoughts/2023/10/08/choose-project.html"/>
+    <updated>2023-10-08T00:00:00Z</updated>
+    <category term="Thoughts"/>
+    <summary>Does working on hot domains accelerate career growth? Probably not if resources are boundless for all. In reality, hot domains present more impactful problems, lead to more opportunities, more resources, and more talented people. And a positive feedback loop! Should one always chase for the hottest domain, e.g. AI,...</summary>
+  </entry>
+
+  <entry>
+    <title>At the time of leaving Meta</title>
+    <id>https://fjc-oai.github.io/thoughts/2023/10/01/at-the-time-of-leaving-meta.html</id>
+    <link href="thoughts/2023/10/01/at-the-time-of-leaving-meta.html"/>
+    <updated>2023-10-01T00:00:00Z</updated>
+    <category term="Retros"/>
+    <summary>8 Years. A fantastic journey. Every pain, gain, excitement, and regret is carved into my memory. Achievements Boosted datacenter utilization by 1.2% through Linear Optimization, saving $X0,000,000 Operated one of the world&#39;s largest distributed systems, prevented Facebook from going down X times in 2019, and got...</summary>
+  </entry>
+
+</feed>

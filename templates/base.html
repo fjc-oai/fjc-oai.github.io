@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Jiacheng Feng{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ sections.values() | join(' and ') }} by Jiacheng Feng.{% endblock %}">
+  <link rel="icon" href="{{ url('static/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url('static/style.css') }}">
+  <link rel="alternate" type="application/atom+xml" title="Jiacheng Feng" href="{{ url('feed.xml') }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {% if active or path == "404.html" %}
+  <nav class="mast wrap" aria-label="Main">
+    <a href="{{ url('index.html') }}">All posts</a>
+    <a href="{{ url('about/index.html') }}"{% if active == 'about' %} aria-current="page"{% endif %}>About Me</a>
+  </nav>
+  {% endif %}
+  <main id="main" class="wrap">
+    {% block main %}{% endblock %}
+  </main>
+  <footer class="wrap closing">
+    <p>Memory proves the existence of the past.</p>
+    <a href="{{ url('feed.xml') }}" aria-label="Subscribe to the Atom feed"><svg height="15" width="15" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="16" r="1.8" fill="currentColor"/><path d="M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Feed</a>
+  </footer>
+</body>
+</html>

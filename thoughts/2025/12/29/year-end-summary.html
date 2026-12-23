@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2025 Year End Summary · Jiacheng Feng</title>
+  <meta name="description" content="Overall 2024 ramped up on the foundation -&gt; 2025 built cutting-edge technologies Tackled problems that few engineers could handle. Played a key role in...">
+  <link rel="icon" href="../../../../static/favicon.svg">
+  <link rel="stylesheet" href="../../../../static/style.css">
+  <link rel="alternate" type="application/atom+xml" title="Jiacheng Feng" href="../../../../feed.xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="mast wrap" aria-label="Main">
+    <a href="../../../../index.html">All posts</a>
+    <a href="../../../../about/index.html">About Me</a>
+  </nav>
+
+  <main id="main" class="wrap">
+
+<article class="reader">
+  <header>
+    <h1>2025 Year End Summary</h1>
+
+    <time datetime="2025-12-29">Dec 29, 2025</time>
+
+  </header>
+  <div class="prose"><h2 id="overall">Overall</h2>
+<ul>
+<li>2024 ramped up on the foundation -&gt; 2025 built cutting-edge technologies</li>
+<li>Tackled problems that few engineers could handle. Played a key role in next-generation model training.</li>
+<li>Proficiency score: 80 -&gt; 92<ul>
+<li>Built advanced model parallelism for the next-gen big run. Became one of a small handful of engineers with an e2e understanding of large-scale distributed training</li>
+<li>Developed expertise in GPU perf optimization, from pretrain to multimodal, and from small scale exp to large-scale runs</li>
+<li>Hands-on Collective Comm Lib kernel dev and perf tuning</li>
+<li>Hands-on Triton kernel fusion and perf tuning</li>
+</ul>
+</li>
+</ul>
+<h2 id="2025-review">2025 Review</h2>
+<ol>
+<li>Learnings<ol>
+<li>Profiler<ol>
+<li><a href="https://github.com/fmars/pbag/tree/master/perf">nsys study</a></li>
+<li><a href="https://github.com/fjc-oai/tiny-interpreter">Crafting interpreter summary</a></li>
+<li>pyspy &amp; yappi</li>
+</ol>
+</li>
+<li>Triton: hands on experience on programing model<ol>
+<li>threading model</li>
+<li>layout tuning</li>
+<li>tiling</li>
+<li>synchronization/barrier</li>
+</ol>
+</li>
+<li>Cuda &amp;&amp; Collective comm kernels<ol>
+<li><a href="https://github.com/fjc-oai/pbag/tree/master/perf/cuda">Lang basics </a></li>
+<li><a href="https://github.com/fjc-oai/pbag/tree/master/perf/comm">Ibverbs basics</a></li>
+<li>hands on experience on comm kernel programming model</li>
+</ol>
+</li>
+<li>Pytorch<ol>
+<li><a href="https://github.com/fmars/pbag/tree/master/pytorch2#nano-batching">nanobatch and chunked embedding</a></li>
+<li>gpu h2d and d2h cudaStreamSynchronization</li>
+<li>pytorch autograd function output semantics</li>
+</ol>
+</li>
+<li>ML<ol>
+<li>Multimodal/perception<ol>
+<li>Conv2d, activations, CNN</li>
+<li><a href="https://github.com/fjc-oai/pbag/blob/master/ml/cnn.md">CNN summarization </a></li>
+<li><a href="https://github.com/fjc-oai/pbag/tree/master/ml#autoencoder">Autoencoder and loss function!</a></li>
+</ol>
+</li>
+<li><a href="https://github.com/fjc-oai/pbag/blob/master/ml/cnn.md">Adam optimizer &amp; weight decay</a></li>
+<li>Quantization</li>
+</ol>
+</li>
+<li>~30 paper reading</li>
+<li>The culture map</li>
+</ol>
+</li>
+<li>Projects<ol>
+<li>Advanced model parallelism for next-gen big run: sharding invariant, frontier optimizer stack</li>
+<li>Collective comm lib: new kernel, batched ag/rs, tracing lib, etc</li>
+<li>Perf<ol>
+<li>Small model perf: 2~3x on d16</li>
+<li>LPE perf: fused triton kernel, fast nanobatch</li>
+<li>MM perf: video lpe, midtrain, etc</li>
+<li>Big run: MCT comm overlapping, blockwise sharding, memcpy coalescing, etc</li>
+<li>Low-precision perf</li>
+</ol>
+</li>
+<li>Distributed grad accumulation rollout</li>
+<li>System design interview question: scale-up the training</li>
+</ol>
+</li>
+<li>3000r app &amp; English learning</li>
+<li>ICLR @ Singapore</li>
+<li>Tax/investment</li>
+</ol>
+<h2 id="2026-preview">2026 Preview</h2>
+<ul>
+<li>Create something groundbreaking, in a deep and narrow domain</li>
+<li>Improve English and communication skills</li>
+<li>Expand beyond a single engineering role, by exploring entrepreneurship, investing, and engaging with people across different industries</li>
+</ul></div>
+
+  <nav class="sides" aria-label="Adjacent posts">
+<a href="../../../2026/07/01/mid-year-summary.html"><small>Newer</small>2026 H1 Summary</a>
+<a class="older" href="../../03/25/random-thoughts.html"><small>Older</small>Random thoughts and mixed feelings</a>
+  </nav>
+
+</article>
+
+  </main>
+  <footer class="wrap closing">
+    <p>Memory proves the existence of the past.</p>
+    <a href="../../../../feed.xml" aria-label="Subscribe to the Atom feed"><svg height="15" width="15" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="16" r="1.8" fill="currentColor"/><path d="M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Feed</a>
+  </footer>
+</body>
+</html>

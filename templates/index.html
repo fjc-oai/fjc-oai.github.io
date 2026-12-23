@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{% if active %}{{ sections[active] }} · {% endif %}Jiacheng Feng{% endblock %}
+{% macro entries(items) -%}
+  <ul class="entries">
+    {% for post in items %}
+    <li><a href="{{ url(post.path) }}"><span>{{ post.title }}</span>
+      <time datetime="{{ post.day }}">{{ post.day.strftime('%b') }} {{ post.day.day }}, {{ post.day.year }}</time>
+    </a></li>
+    {% else %}
+    <li class="empty">No published posts yet.</li>
+    {% endfor %}
+  </ul>
+{%- endmacro %}
+{% block main %}
+{% if active %}
+  <section class="archive" aria-labelledby="posts">
+    <h1 id="posts">{{ sections[active] }}</h1>
+    {{ entries(posts) }}
+  </section>
+{% else %}
+  <header class="intro">
+    <div>
+      <h1>Jiacheng Feng</h1>
+      <a class="about-link" href="{{ url('about/index.html') }}">About Me</a>
+    </div>
+    <img alt="" src="{{ url('static/ring.svg') }}" width="520" height="435" class="ring">
+  </header>
+  <div id="posts">
+    {% for section, label in sections.items() %}
+    <section class="catalog" aria-labelledby="{{ section }}">
+      <h2 id="{{ section }}">{{ label }}</h2>
+      {{ entries(posts | selectattr("section", "equalto", section)) }}
+    </section>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

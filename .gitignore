@@ -1,5 +1,11 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
+/public/
+/.build-*/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env*
+.wrangler/
+drafts/
+private/
+*.local.*

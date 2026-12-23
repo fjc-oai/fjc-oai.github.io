@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · Jiacheng Feng{% endblock %}
+{% block description %}{{ page.body | striptags | truncate(170) }}{% endblock %}
+{% block main %}
+<article class="reader{% if not page.day %} bio{% endif %}">
+  <header>
+    <h1>{{ page.title }}</h1>
+    {% if page.day %}
+    <time datetime="{{ page.day }}">{{ page.day.strftime('%b') }} {{ page.day.day }}, {{ page.day.year }}</time>
+    {% endif %}
+  </header>
+  <div class="prose">{{ page.body | safe }}</div>
+  {% if newer or older %}
+  <nav class="sides" aria-label="Adjacent posts">
+    {% if newer %}<a href="{{ url(newer.path) }}"><small>Newer</small>{{ newer.title }}</a>{% endif %}
+    {% if older %}<a class="older" href="{{ url(older.path) }}"><small>Older</small>{{ older.title }}</a>{% endif %}
+  </nav>
+  {% endif %}
+</article>
+{% endblock %}
