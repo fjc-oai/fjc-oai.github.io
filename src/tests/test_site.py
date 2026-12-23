@@ -7,7 +7,7 @@ from unittest import TestCase
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
-from build import ROOT, build, export_pages
+from src.build import ROOT, build, export_pages
 
 
 class SiteTest(TestCase):
@@ -15,8 +15,9 @@ class SiteTest(TestCase):
         work = TemporaryDirectory()
         self.addCleanup(work.cleanup)
         self.root = Path(work.name).resolve()
+        self.src = self.root / "src"
         for folder in ["content", "static", "templates"]:
-            shutil.copytree(ROOT / folder, self.root / folder)
+            shutil.copytree(ROOT / "src" / folder, self.src / folder)
         self.out = self.root / "public"
 
     def test_pages_and_feed(self):
@@ -50,6 +51,22 @@ class SiteTest(TestCase):
         (self.out / path).unlink()
         export_pages(self.root)
         self.assertFalse((self.root / path).exists())
+
+    def test_sources_and_output_are_separate(self):
+        source = self.src / "static/style.css"
+        published = self.root / "static/style.css"
+        source.write_text("/* changed by author */", encoding="utf-8")
+        build(self.root)
+        self.assertFalse(published.exists())
+        export_pages(self.root)
+        self.assertEqual(source.read_bytes(), published.read_bytes())
+        published.write_text("/* stale generated file */", encoding="utf-8")
+        build(self.root)
+        export_pages(self.root)
+        self.assertEqual(published.read_text(encoding="utf-8"), "/* changed by author */")
+        self.assertEqual(source.read_bytes(), published.read_bytes())
+        self.assertFalse((self.out / "src").exists())
+        self.assertFalse(list(self.out.rglob("*.md")))
 
     def test_simple_home_and_about(self):
         build(self.root)
@@ -87,13 +104,13 @@ class SiteTest(TestCase):
                                      self.out / paths[index])
 
     def test_publish_move_withdraw(self):
-        note = self.root / "content/notes/test-entry.md"
+        note = self.src / "content/notes/test-entry.md"
         article = "---\ntitle: 测试文章\ndate: 2027-01-02\nvisibility: public\npublished: true\n---\n\nTest-only body"
         note.write_text(article, encoding="utf-8")
         post = next(p for p in build(self.root) if p.title == "测试文章")
         url = self.out / post.path
         self.assertTrue(url.is_file())
-        review = note.rename(self.root / "content/reviews/test-entry.md")
+        review = note.rename(self.src / "content/reviews/test-entry.md")
         build(self.root)
         self.assertTrue(url.is_file())
         self.assertIn("测试文章", (self.out / "reviews/index.html").read_text(encoding="utf-8"))
@@ -109,9 +126,9 @@ class SiteTest(TestCase):
             "missing": "published: true",
             "draft": "visibility: public\npublished: false",
         }.items():
-            path = self.root / "content/notes" / (label + ".md")
+            path = self.src / "content/notes" / (label + ".md")
             path.write_text(f"---\ntitle: HIDDEN\ndate: 2026-01-01\n{settings}\n---\n\nHIDDEN")
-        (self.root / "static/HIDDEN.jpg").write_text("HIDDEN")
+        (self.src / "static/HIDDEN.jpg").write_text("HIDDEN")
         build(self.root)
         for file in self.out.rglob("*"):
             if file.is_file():
@@ -123,7 +140,7 @@ class SiteTest(TestCase):
         target = self.out / item.path
         original = target.read_bytes()
         other = "notes" if item.section != "notes" else "reviews"
-        (self.root / f"content/{other}/" / (target.stem + ".md")).write_text(
+        (self.src / f"content/{other}/" / (target.stem + ".md")).write_text(
             f"---\ntitle: Duplicate\ndate: {item.day}\nvisibility: public\npublished: true\n---\n\nTest")
         with self.assertRaisesRegex(ValueError, "Duplicate article URL"):
             build(self.root)

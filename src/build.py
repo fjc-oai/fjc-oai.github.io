@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import markdown
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 SECTIONS = {"reviews": "Retros", "notes": "Thoughts"}
 SITE = "https://fjc-oai.github.io"
 
@@ -55,8 +55,9 @@ def read_page(source, section):
 
 
 def build(root=ROOT):
-    content = root / "content"
-    env = Environment(loader=FileSystemLoader(root / "templates"),
+    src = root / "src"
+    content = src / "content"
+    env = Environment(loader=FileSystemLoader(src / "templates"),
                       autoescape=True, undefined=StrictUndefined,
                       lstrip_blocks=True, keep_trailing_newline=True)
     env.globals.update(sections=SECTIONS, site=SITE)
@@ -80,7 +81,7 @@ def build(root=ROOT):
                       "fonts/Fraunces_400Regular.ttf", "fonts/DMSans_400Regular.ttf",
                       "fonts/dm-sans-license.txt", "fonts/fraunces-license.txt"]:
             dest = out / "static" / asset
-            source = root / "static" / asset
+            source = src / "static" / asset
             if source.resolve() != source:
                 raise ValueError(f"Unexpected symlink: {source}")
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -118,13 +119,15 @@ def build(root=ROOT):
 
 
 def export_pages(root=ROOT):
-    """Mirror generated pages to the GitHub Pages root. Static assets are already there."""
+    """Publish only the generated tree, including the approved copies of static assets."""
     public = root / "public"
     # Only remove obsolete article output in the generator's dated URL space.
     for old in (root / "thoughts").glob("????/??/??/*.html"):
         if not (public / old.relative_to(root)).exists():
             old.unlink()
-    for page in [*public.rglob("*.html"), public / "feed.xml"]:
+    for page in public.rglob("*"):
+        if not page.is_file():
+            continue
         target = root / page.relative_to(public)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(page, target)

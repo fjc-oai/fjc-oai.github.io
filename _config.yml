@@ -3,13 +3,8 @@
 exclude:
   - AGENTS.md
   - README.md
-  - build.py
-  - content
-  - templates
-  - tests
-  - requirements.txt
+  - src
   - wrangler.jsonc
   - public
-  - _archive
   - drafts
   - private
